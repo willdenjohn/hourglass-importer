@@ -70,6 +70,8 @@
 
   "closedMonth.title": "This month was already submitted to the branch by Hourglass.",
   "closedMonth.description": "Reports entered now count as late. Check that you picked the right month in the calendar.",
+  "periodMismatch.title": "The answer dates do not match the chosen month.",
+  "periodMismatch.description": "{count} of {total} answers were sent outside the expected period for {period} ({from} to {to}). Check that this spreadsheet belongs to this month before sending.",
 
   "monthPicker.label": "Report month",
   "monthPicker.choose": "Choose month",
@@ -90,6 +92,7 @@
   "field.notes": "Notes",
   "field.type": "Type (publisher / pioneer)",
   "field.conducted": "Conducted a study (Yes/No)",
+  "field.answeredAt": "Answer date (Forms completion time)",
   "field.hoursOrParticipated": "Hours or Participated in the ministry",
 
   "template.fileName": "report-template",
@@ -251,6 +254,7 @@
   "alertTag.hours": "Hours",
   "alertTag.registry": "Registry",
   "alertTag.studies": "Studies",
+  "alertTag.date": "Date",
   "alertTag.adjusted": "Adjusted",
   "alertTag.other": "Attention",
   "alertTag.error": "Fix",
@@ -273,6 +277,7 @@
   "alert.credit_capped": "credit given {value}h, limited to {maximum}h (field service + credit up to {limit}h)",
   "alert.credit_suggested": "suggested credit: {value}h",
   "alert.duplicate_answer": "duplicate answer — the last one counts",
+  "alert.answer_outside_period": "answered on {date}, outside the expected period for {period} ({from} to {to})",
   "alert.inactive_in_hourglass": "inactive in Hourglass: {name}",
   "alert.not_found": "not found — choose the publisher or add them in Hourglass",
   "alert.similar_name": "similar name — please check",
@@ -390,6 +395,7 @@
 
   "cli.usage": "\nUsage:\n  node cli.js prepare <spreadsheet.xlsx> <month> <year> [--lang=en|pt-BR|es]\n      Reads the spreadsheet, matches it with Hourglass and creates reviews/review-YYYY-MM.xlsx. Sends nothing.\n\n  node cli.js send <review-YYYY-MM.xlsx>\n      Validates the review and shows what would be sent (simulation).\n\n  node cli.js send <review-YYYY-MM.xlsx> --execute [--limit=N]\n      Sends the rows with status SEND to Hourglass.\n\n  node cli.js missing\n      Lists who has not reported in the open month (creates reviews/missing-YYYY-MM.xlsx).\n\n  node cli.js template\n      Creates the template spreadsheet with an instructions sheet.\n\nSession: session.json in this folder with {\"hglogin\": \"...\", \"xsrf\": \"...\"}.\nWeb interface: npm start (or start.bat).\n",
   "cli.formAnswers": "Spreadsheet: {count} answers — {month}/{year}",
+  "cli.periodMismatch": "WARNING: {count} of {total} answers were sent outside the expected period for {period} ({from} to {to}). Check that the spreadsheet belongs to this month.",
   "cli.hourglassSummary": "Hourglass: {publishers} active publishers, {sent} reports already entered this month.",
   "cli.withoutAnswer": "Without an answer and without a report in Hourglass ({count}):",
   "cli.reviewCreated": "Review created: {file}",

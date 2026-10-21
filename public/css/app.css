@@ -348,7 +348,7 @@ summary.card__title { cursor: pointer; }
   background: var(--color-neutral-soft);
   color: var(--color-text-muted);
 }
-.alert__tag--error { background: var(--color-danger-soft); color: var(--color-danger); }
+.alert__tag--error, .alert__tag--date { background: var(--color-danger-soft); color: var(--color-danger); }
 .alert__tag--name { background: var(--color-warning-soft); color: var(--color-warning); }
 .alert__tag--hours, .alert__tag--credit, .alert__tag--studies { background: var(--color-primary-soft); color: var(--color-primary); }
 .alert__tag--registry { background: var(--color-warning-soft); color: var(--color-warning); }

@@ -9,7 +9,7 @@ const spreadsheetModule = require('../lib/spreadsheet');
 const { createMatcher, loadAliases } = require('../lib/matching');
 const { generateTemplate, templateColumns } = require('../lib/template');
 const { createTranslator } = require('../lib/i18n');
-const { PUBLISHERS, FORMS_TITLES, spreadsheet, formsSpreadsheet, temporaryFolder } = require('./support');
+const { PUBLISHERS, FORMS_TITLES, spreadsheet, formsSpreadsheet, formsRow, temporaryFolder } = require('./support');
 
 const titlesOf = (content, mapping, field) => mapping[field].map(index => content.titles[index]);
 const TEMPLATE_FIELDS = ['name', 'participated', 'studies', 'auxiliaryPioneer', 'hours', 'credit', 'notes'];
@@ -83,4 +83,18 @@ test('name matching: exact, alias, similar siblings, typo and duplicated registr
   assert.equal(match('Giordana Rocha').publisher.id, 1008);
   assert.equal(match('Brunno Test Fictional').publisher.id, 1002);
   assert.equal(match('Unknown Person').publisher, null);
+});
+
+test('Forms completion time is detected and read as the answer date', () => {
+  const rows = [
+    FORMS_TITLES,
+    formsRow('Ana Clara Example', 'Publicador', { participated: 'Sim', answeredAt: 46298.5 }),
+    formsRow('Daniel Demo Costa', 'Publicador', { participated: 'Sim', answeredAt: '03/09/2026 10:15' }),
+    formsRow('Elisa Demo Souza', 'Publicador', { participated: 'Sim' }),
+  ];
+  const content = spreadsheetModule.openSpreadsheet(spreadsheet(rows));
+  const mapping = spreadsheetModule.suggestMapping(content.titles);
+  assert.deepEqual(titlesOf(content, mapping, 'answeredAt'), ['Hora de conclusão']);
+  const answers = spreadsheetModule.readAnswers(content, mapping);
+  assert.deepEqual(answers.map(answer => answer.answeredAt), ['2026-10-03', '2026-09-03', null]);
 });

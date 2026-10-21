@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const xlsx = require('xlsx');
-const { startServer, formsSpreadsheet, parseNdjson } = require('./support');
+const { startServer, formsSpreadsheet, formsRow, spreadsheet, FORMS_TITLES, parseNdjson } = require('./support');
 const { generateTemplate } = require('../lib/template');
 const { readReview } = require('../lib/review');
 const { createTranslator } = require('../lib/i18n');
@@ -245,6 +245,29 @@ test('protections: origin, host, path, invalid JSON, cache and locales', async (
     await app.call('/api/publishers');
     await app.call('/api/missing');
     assert.equal(app.hourglass.state.clients, before);
+  } finally {
+    await app.close();
+  }
+});
+
+test('answers sent outside the expected period are flagged for review', async () => {
+  const app = await startServer();
+  try {
+    const rows = [
+      FORMS_TITLES,
+      formsRow('Ana Clara Example', 'Publicador', { participated: 'Sim', answeredAt: '03/09/2026 10:00' }),
+      formsRow('Daniel Demo Costa', 'Publicador', { participated: 'Sim', answeredAt: '05/10/2026 18:30' }),
+    ];
+    const uploaded = await app.call('/api/spreadsheet', 'POST', spreadsheet(rows));
+    const prepared = await app.call(`/api/prepare?${PERIOD}`, 'POST', { id: uploaded.data.id, mapping: uploaded.data.mapping });
+    const { items, periodMismatch } = prepared.data;
+    assert.deepEqual(periodMismatch, { period: '2026-09', from: '2026-09-20', to: '2026-10-31', count: 1, total: 2 });
+    const ana = byName(items, 'Ana Clara Example');
+    assert.equal(ana.status, 'review');
+    assert.deepEqual(ana.alerts[0], { code: 'answer_outside_period', params: { date: '2026-09-03', period: '2026-09', from: '2026-09-20', to: '2026-10-31' } });
+    assert.equal(byName(items, 'Daniel Demo Costa').status, 'send');
+    const reloaded = await app.call(`/api/review?${PERIOD}`);
+    assert.equal(byName(reloaded.data.items, 'Ana Clara Example').alerts[0].code, 'answer_outside_period');
   } finally {
     await app.close();
   }

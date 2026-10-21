@@ -1,7 +1,7 @@
 import { h } from '../dom.js';
 import { t } from '../i18n.js';
 
-const SAMPLE_FIELDS = ['name', 'participated', 'studies', 'auxiliaryPioneer', 'hours', 'credit', 'type', 'notes'];
+const SAMPLE_FIELDS = ['answeredAt', 'name', 'participated', 'studies', 'auxiliaryPioneer', 'hours', 'credit', 'type', 'notes'];
 
 function columnLabel(titles, index) {
   return `${String.fromCharCode(65 + (index % 26))}${index >= 26 ? Math.floor(index / 26) : ''} · ${titles[index] || t('mapping.untitled')}`;

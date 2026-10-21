@@ -114,8 +114,8 @@ const FORMS_TITLES = [
   'Digite a quantidade de horas?',
 ];
 
-function formsRow(name, type, { participated = null, conductedPublisher = null, conductedPioneer = null, studiesPublisher = null, studiesPioneer = null, hours = null } = {}) {
-  return [1, '', '', 'anonymous', '', '', name, 'Group 1', type, participated, conductedPublisher, conductedPioneer, studiesPublisher, studiesPioneer, hours];
+function formsRow(name, type, { participated = null, conductedPublisher = null, conductedPioneer = null, studiesPublisher = null, studiesPioneer = null, hours = null, answeredAt = '' } = {}) {
+  return [1, '', answeredAt, 'anonymous', '', '', name, 'Group 1', type, participated, conductedPublisher, conductedPioneer, studiesPublisher, studiesPioneer, hours];
 }
 
 function formsSpreadsheet() {

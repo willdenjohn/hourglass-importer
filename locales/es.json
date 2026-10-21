@@ -70,6 +70,8 @@
 
   "closedMonth.title": "Hourglass ya envió este mes a la sucursal.",
   "closedMonth.description": "Los informes registrados ahora cuentan como atrasados. Verifique que eligió el mes correcto en el calendario.",
+  "periodMismatch.title": "Las fechas de las respuestas no coinciden con el mes elegido.",
+  "periodMismatch.description": "{count} de {total} respuestas se enviaron fuera del período esperado para {period} ({from} a {to}). Verifique que esta hoja sea de este mes antes de enviar.",
 
   "monthPicker.label": "Mes del informe",
   "monthPicker.choose": "Elegir mes",
@@ -90,6 +92,7 @@
   "field.notes": "Notas",
   "field.type": "Tipo (publicador / precursor)",
   "field.conducted": "Dirigió un curso (Sí/No)",
+  "field.answeredAt": "Fecha de la respuesta (hora de finalización de Forms)",
   "field.hoursOrParticipated": "Horas o Participó en el ministerio",
 
   "template.fileName": "plantilla-informes",
@@ -251,6 +254,7 @@
   "alertTag.hours": "Horas",
   "alertTag.registry": "Registro",
   "alertTag.studies": "Cursos",
+  "alertTag.date": "Fecha",
   "alertTag.adjusted": "Ajustado",
   "alertTag.other": "Atención",
   "alertTag.error": "Corregir",
@@ -273,6 +277,7 @@
   "alert.credit_capped": "crédito indicado {value} h, limitado a {maximum} h (campo + crédito hasta {limit} h)",
   "alert.credit_suggested": "crédito sugerido: {value} h",
   "alert.duplicate_answer": "respuesta duplicada; cuenta la última",
+  "alert.answer_outside_period": "respondido el {date}, fuera del período esperado para {period} ({from} a {to})",
   "alert.inactive_in_hourglass": "inactivo en Hourglass: {name}",
   "alert.not_found": "no encontrado; elija el publicador o regístrelo en Hourglass",
   "alert.similar_name": "nombre parecido; verifique",
@@ -390,6 +395,7 @@
 
   "cli.usage": "\nUso:\n  node cli.js prepare <hoja.xlsx> <mes> <año> [--lang=en|pt-BR|es]\n      Lee la hoja, la cruza con Hourglass y crea reviews/review-AAAA-MM.xlsx. No envía nada.\n\n  node cli.js send <review-AAAA-MM.xlsx>\n      Valida la revisión y muestra lo que se enviaría (simulación).\n\n  node cli.js send <review-AAAA-MM.xlsx> --execute [--limit=N]\n      Envía a Hourglass las filas con estado ENVIAR.\n\n  node cli.js missing\n      Lista quién no entregó en el mes abierto (crea reviews/missing-AAAA-MM.xlsx).\n\n  node cli.js template\n      Crea la plantilla con una hoja de instrucciones.\n\nSesión: session.json en esta carpeta con {\"hglogin\": \"...\", \"xsrf\": \"...\"}.\nInterfaz web: npm start (o start.bat).\n",
   "cli.formAnswers": "Hoja: {count} respuestas — {month}/{year}",
+  "cli.periodMismatch": "ATENCIÓN: {count} de {total} respuestas se enviaron fuera del período esperado para {period} ({from} a {to}). Verifique que la hoja sea de este mes.",
   "cli.hourglassSummary": "Hourglass: {publishers} publicadores activos, {sent} informes ya registrados este mes.",
   "cli.withoutAnswer": "Sin respuesta y sin informe en Hourglass ({count}):",
   "cli.reviewCreated": "Revisión creada: {file}",

@@ -234,6 +234,7 @@ function createApp({ folder = __dirname, createClient = createRealClient } = {})
         summary: summarize(result.items),
         withoutAnswer: result.withoutAnswer.map(publisherSummary),
         alreadySentCount: result.alreadySentCount,
+        periodMismatch: result.periodMismatch,
       });
     },
 

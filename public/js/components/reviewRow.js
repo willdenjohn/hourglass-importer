@@ -10,6 +10,7 @@ const ALERT_CATEGORIES = {
   hours: ['hours_without_number', 'hours_multiple_numbers', 'hours_text', 'hours_rounded', 'hours_too_high', 'pioneer_without_hours'],
   registry: ['claims_regular', 'registry_is_regular', 'type_unrecognized'],
   studies: ['studies_unclear', 'studies_not_understood', 'studies_assumed_one'],
+  date: ['answer_outside_period'],
 };
 const CATEGORY_BY_CODE = Object.fromEntries(Object.entries(ALERT_CATEGORIES).flatMap(([category, codes]) => codes.map(code => [code, category])));
 

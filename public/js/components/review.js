@@ -8,6 +8,7 @@ import { reviewRow } from './reviewRow.js';
 import { showSimulation, showProgress } from './sendDialog.js';
 import { periodLabel } from './import.js';
 import { closedMonthNotice } from './closedMonthNotice.js';
+import { periodMismatchNotice } from './periodMismatchNotice.js';
 
 const HEADER_KEYS = ['status', 'row', 'formName', 'hourglassName', 'participated', 'hours', 'credit', 'studies', 'pioneer', 'alerts'];
 const SAVE_DELAY = 800;
@@ -201,6 +202,7 @@ export function createReviewView(panel, goTo) {
       h('div', { class: 'card' },
         h('h2', { class: 'card__title' }, t('review.title', { period: periodLabel(state.period) })),
         h('p', { class: 'muted' }, t('review.intro')),
+        periodMismatchNotice(state.items),
         closedMonthNotice()),
       withoutAnswer(),
       h('div', { class: 'toolbar' }, areas.filters, searchField()),

@@ -36,8 +36,9 @@ function statusLine(t, summary) {
 async function prepare(t, file, month, year) {
   const answers = readForm(file, FILES.mappings);
   write(`\n${t('cli.formAnswers', { count: answers.length, month: String(month).padStart(2, '0'), year })}`);
-  const { items, withoutAnswer, publishers, alreadySentCount } = await prepareReview(clientFromSession(), answers, month, year, FILES.aliases);
+  const { items, withoutAnswer, publishers, alreadySentCount, periodMismatch } = await prepareReview(clientFromSession(), answers, month, year, FILES.aliases);
   write(t('cli.hourglassSummary', { publishers: publishers.length, sent: alreadySentCount }));
+  if (periodMismatch) write(`\n${t('cli.periodMismatch', periodMismatch)}`);
 
   fs.mkdirSync(FILES.reviews, { recursive: true });
   const destination = FILES.review(month, year);
