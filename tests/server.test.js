@@ -272,3 +272,23 @@ test('answers sent outside the expected period are flagged for review', async ()
     await app.close();
   }
 });
+
+test('send lock is released and a stale one discarded in a folder with accents', async () => {
+  const { withLock } = require('../lib/service');
+  const folder = fs.mkdtempSync(path.join(require('os').tmpdir(), 'congregação-'));
+  try {
+    await withLock(folder, async () => {
+      assert.ok(fs.existsSync(path.join(folder, '.send.lock')));
+    });
+    assert.equal(fs.existsSync(path.join(folder, '.send.lock')), false);
+
+    const lock = path.join(folder, '.send.lock');
+    fs.writeFileSync(lock, '{}');
+    const old = new Date(Date.now() - 60 * 60 * 1000);
+    fs.utimesSync(lock, old, old);
+    await withLock(folder, async () => {});
+    assert.equal(fs.existsSync(lock), false);
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
