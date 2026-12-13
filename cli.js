@@ -13,7 +13,7 @@ const { collectMissing, printMissing, saveMissing } = require('./lib/missing');
 const { createTranslator } = require('./lib/i18n');
 const { renderError } = require('./lib/alerts');
 const { migrateLegacyFiles } = require('./lib/migration');
-const { paths, summarize, prepareReview, validateSubmission, sendReports, describeReport, withLock, createLog, markSent } = require('./lib/service');
+const { paths, summarize, prepareReview, validateSubmission, submitReports, countResults, describeReport } = require('./lib/service');
 
 const FILES = paths(__dirname);
 const write = text => process.stdout.write(`${text}\n`);
@@ -75,11 +75,9 @@ async function send(t, file, execute, limit) {
   const show = result => write(result.existed
     ? `  [${t('cli.existed')}] ${result.name}`
     : result.ok ? `  [OK] ${result.name}` : `  [${t('cli.failed')}] ${result.name}: ${renderError(t, { code: result.error, params: result.errorParams })}`);
-  const log = createLog(FILES.log(month, year), 'command line');
-  const results = await withLock(__dirname, () => sendReports(client, pending, show, log));
-  const alreadyInHourglass = existing.map(entry => ({ id: entry.report.user.id, ok: true }));
-  writeReview(file, markSent(readReview(file), [...results, ...alreadyInHourglass]), t);
-  write(`\n${t('cli.sentSummary', { sent: results.filter(result => result.ok && !result.existed).length, total: pending.length })}`);
+  const outcome = await submitReports(client, { folder: __dirname, items, month, year, origin: 'command line', limit, onProgress: show });
+  writeReview(file, outcome.items, t);
+  write(`\n${t('cli.sentSummary', { sent: countResults(outcome.results).sent, total: pending.length })}`);
   await reportMissing(t, client);
 }
 

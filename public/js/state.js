@@ -29,6 +29,7 @@ export function observe(listener) {
 export const STATUSES = ['send', 'review', 'not_found', 'already_sent', 'ignore'];
 export const PIONEERS = ['Regular', 'Auxiliary', 'Special'];
 export const MONTHLY_LIMIT_WITH_CREDIT = 55;
+export const MAX_MONTHLY_HOURS = 500;
 
 export function isMonthSubmitted({ period, session }) {
   const last = session?.account?.lastSubmittedMonth;

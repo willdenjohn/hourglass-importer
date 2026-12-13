@@ -16,7 +16,7 @@ const { renderError } = require('./lib/alerts');
 const { migrateLegacyFiles } = require('./lib/migration');
 const { isInside } = require('./lib/files');
 const {
-  paths, summarize, prepareReview, validateSubmission, sendReports, describeReport, saveAlias, markSent, withLock, createLog,
+  paths, summarize, prepareReview, validateSubmission, submitReports, countResults, describeReport, saveAlias,
 } = require('./lib/service');
 
 const PORT = Number(process.env.PORT) || 3434;
@@ -291,26 +291,19 @@ function createApp({ folder = __dirname, createClient = createRealClient } = {})
       if (confirmation !== 'SEND') throw new HttpError(400, 'confirmation_missing');
       const api = client();
       if (!(await api.account()).permissions.submitReports) throw new HttpError(403, 'no_submit_permission');
-      await withLock(folder, async () => {
-        const { withErrors, pending, existing } = await validateSubmission(api, items, month, year);
-        if (withErrors.length) throw new HttpError(422, 'rows_with_errors');
-
-        res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' });
-        const write = data => res.write(JSON.stringify(data) + '\n');
-        write({ type: 'start', total: pending.length });
-        const log = createLog(files.log(month, year), 'interface');
-        const results = await sendReports(api, pending, (result, done, total) => write({ type: 'progress', done, total, ...result }), log);
-        const alreadyInHourglass = existing.map(entry => ({ id: entry.report.user.id, ok: true }));
-        const reviewSaved = saveSentReview(files.review(month, year), markSent(items, [...results, ...alreadyInHourglass]), t);
-        write({
-          type: 'end',
-          reviewSaved,
-          sent: results.filter(result => result.ok && !result.existed).length,
-          existed: results.filter(result => result.existed).length,
-          failed: results.filter(result => !result.ok).length,
-        });
-        res.end();
+      const write = data => res.write(JSON.stringify(data) + '\n');
+      const outcome = await submitReports(api, {
+        folder, items, month, year, origin: 'interface',
+        onValid: total => {
+          res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' });
+          write({ type: 'start', total });
+        },
+        onProgress: (result, done, total) => write({ type: 'progress', done, total, ...result }),
       });
+      if (outcome.withErrors.length) throw new HttpError(422, 'rows_with_errors');
+      const reviewSaved = saveSentReview(files.review(month, year), outcome.items, t);
+      write({ type: 'end', reviewSaved, ...countResults(outcome.results) });
+      res.end();
     },
 
     'POST /api/aliases': async ({ req, res }) => {
