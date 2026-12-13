@@ -13,7 +13,9 @@ const { collectMissing, printMissing, saveMissing } = require('./lib/missing');
 const { createTranslator } = require('./lib/i18n');
 const { renderError } = require('./lib/alerts');
 const { migrateLegacyFiles } = require('./lib/migration');
-const { paths, summarize, prepareReview, validateSubmission, submitReports, countResults, describeReport } = require('./lib/service');
+const { paths } = require('./lib/paths');
+const { summarize, prepareReview } = require('./lib/preparation');
+const { validateSubmission, submitReports, countResults, describeReport } = require('./lib/submission');
 
 const FILES = paths(__dirname);
 const write = text => process.stdout.write(`${text}\n`);

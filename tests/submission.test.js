@@ -4,7 +4,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { submitReports, countResults, paths } = require('../lib/service');
+const { submitReports, countResults } = require('../lib/submission');
+const { paths } = require('../lib/paths');
 const { createFakeHourglass, temporaryFolder } = require('./support');
 
 const PERIOD = { month: 9, year: 2026 };

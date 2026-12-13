@@ -274,7 +274,7 @@ test('answers sent outside the expected period are flagged for review', async ()
 });
 
 test('send lock is released and a stale one discarded in a folder with accents', async () => {
-  const { withLock } = require('../lib/service');
+  const { withLock } = require('../lib/lock');
   const folder = fs.mkdtempSync(path.join(require('os').tmpdir(), 'congregação-'));
   try {
     await withLock(folder, async () => {
