@@ -58,9 +58,14 @@ export function showProgress({ dialog, body, footerArea }) {
       const text = existed ? `↺ ${t('send.existedLine', { name })}` : ok ? `✔ ${name}` : `✖ ${name}: ${renderError({ code: error, params: errorParams })}`;
       log.prepend(h('li', { class: ok ? '' : 'cell-alerts__item--error' }, text));
     },
-    finish({ sent, failed, existed }, onClose) {
+    finish({ sent, failed, existed, reviewSaved }, onClose) {
       bar.style.width = '100%';
-      counter.textContent = [t('send.finished', { count: sent }), existed ? t('send.finishedExisted', { count: existed }) : null, failed ? t('send.finishedFailed', { count: failed }) : null].filter(Boolean).join(' ');
+      counter.textContent = [
+        t('send.finished', { count: sent }),
+        existed ? t('send.finishedExisted', { count: existed }) : null,
+        failed ? t('send.finishedFailed', { count: failed }) : null,
+        reviewSaved === false ? t('send.reviewNotSaved') : null,
+      ].filter(Boolean).join(' ');
       const button = h('button', { class: 'button button--primary', id: 'view-missing-button' }, t('send.viewMissing'));
       button.addEventListener('click', onClose);
       replace(footerArea, button);

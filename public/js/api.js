@@ -50,16 +50,44 @@ export const api = {
   async send(period, items, onEvent) {
     const response = await fetch(`/api/send?${query(period)}`, withLanguage(json('POST', { items, confirmation: 'SEND' })));
     if (!response.ok) throw apiError(await response.json().catch(() => ({})), response.status);
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let pending = '';
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      pending += decoder.decode(value, { stream: true });
-      const lines = pending.split('\n');
-      pending = lines.pop();
-      lines.filter(Boolean).forEach(line => onEvent(JSON.parse(line)));
+    let finished = false;
+    const deliver = line => {
+      const event = parseEvent(line);
+      finished ||= event.type === 'end';
+      onEvent(event);
+    };
+    try {
+      await readLines(response.body, deliver);
+    } catch (error) {
+      throw interrupted(error);
     }
+    if (!finished) throw interrupted();
   },
 };
+
+function interrupted(cause) {
+  return Object.assign(new Error(renderError({ code: 'send_interrupted' })), { code: 'send_interrupted', cause });
+}
+
+function parseEvent(line) {
+  try {
+    return JSON.parse(line);
+  } catch (error) {
+    throw interrupted(error);
+  }
+}
+
+async function readLines(body, onLine) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let pending = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    pending += decoder.decode(value, { stream: true });
+    const lines = pending.split('\n');
+    pending = lines.pop();
+    lines.filter(Boolean).forEach(onLine);
+  }
+  if (pending.trim()) onLine(pending);
+}

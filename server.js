@@ -14,6 +14,7 @@ const { collectMissing, saveMissing, shareMessage } = require('./lib/missing');
 const { createTranslator, LANGUAGES } = require('./lib/i18n');
 const { renderError } = require('./lib/alerts');
 const { migrateLegacyFiles } = require('./lib/migration');
+const { isInside } = require('./lib/files');
 const {
   paths, summarize, prepareReview, validateSubmission, sendReports, describeReport, saveAlias, markSent, withLock, createLog,
 } = require('./lib/service');
@@ -28,6 +29,7 @@ const EXAMPLES_PER_COLUMN = 3;
 const MAX_BODY_SIZE = 10 * 1024 * 1024;
 const CACHE_TTL = 5 * 60 * 1000;
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
+const JSON_TYPE = /^application\/json\s*(;|$)/i;
 
 class HttpError extends Error {
   constructor(status, code, params) {
@@ -59,6 +61,7 @@ function readBody(req) {
 async function readJson(req) {
   const body = await readBody(req);
   if (!body.length) return {};
+  if (!JSON_TYPE.test(req.headers['content-type'] ?? '')) throw new HttpError(415, 'unsupported_media_type');
   try {
     return JSON.parse(body.toString('utf8'));
   } catch {
@@ -86,7 +89,7 @@ function serveStatic(res, route) {
   const base = fromLocales ? LOCALES_FOLDER : PUBLIC_FOLDER;
   const relative = route === '/' ? 'index.html' : route.slice(fromLocales ? '/locales/'.length : 1);
   const file = path.normalize(path.join(base, relative));
-  if (!file.startsWith(base) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) throw new HttpError(404, 'page_not_found');
+  if (!isInside(base, file) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) throw new HttpError(404, 'page_not_found');
   res.writeHead(200, { 'Content-Type': CONTENT_TYPES[path.extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
   fs.createReadStream(file).pipe(res);
 }
@@ -119,6 +122,15 @@ function normalizeMapping(mapping, columnCount) {
     const indexes = [mapping?.[key] ?? []].flat().map(Number).filter(index => Number.isInteger(index) && index >= 0 && index < columnCount);
     return [key, [...new Set(indexes)]];
   }));
+}
+
+function saveSentReview(file, items, t) {
+  try {
+    writeReview(file, items, t);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function publisherSummary(publisher) {
@@ -289,9 +301,10 @@ function createApp({ folder = __dirname, createClient = createRealClient } = {})
         const log = createLog(files.log(month, year), 'interface');
         const results = await sendReports(api, pending, (result, done, total) => write({ type: 'progress', done, total, ...result }), log);
         const alreadyInHourglass = existing.map(entry => ({ id: entry.report.user.id, ok: true }));
-        writeReview(files.review(month, year), markSent(items, [...results, ...alreadyInHourglass]), t);
+        const reviewSaved = saveSentReview(files.review(month, year), markSent(items, [...results, ...alreadyInHourglass]), t);
         write({
           type: 'end',
+          reviewSaved,
           sent: results.filter(result => result.ok && !result.existed).length,
           existed: results.filter(result => result.existed).length,
           failed: results.filter(result => !result.ok).length,

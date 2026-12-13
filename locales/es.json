@@ -314,6 +314,7 @@
   "error.invalid_period": "Mes o año no válido.",
   "error.spreadsheet_not_found": "Hoja no encontrada. Envíe el archivo de nuevo.",
   "error.spreadsheet_unreadable": "No se pudo leer el archivo. Envíe un Excel (.xlsx).",
+  "error.file_corrupted": "El archivo {file} está dañado. Corríjalo o bórrelo e inténtelo de nuevo.",
   "error.spreadsheet_empty": "La hoja está vacía o no tiene fila de títulos.",
   "error.review_not_found": "Todavía no hay revisión para este mes.",
   "error.review_name_invalid": "El nombre de la revisión debe contener AAAA-MM (p. ej.: review-2026-09.xlsx).",
@@ -347,6 +348,10 @@
   "send.finished": "Listo: {count} enviados.",
   "send.finishedExisted": "{count} ya estaban en Hourglass.",
   "send.finishedFailed": "{count} fallaron.",
+  "send.reviewNotSaved": "Los informes se enviaron, pero no se pudo actualizar la hoja de revisión. Ciérrela en Excel y recargue la página.",
+  "error.unsupported_media_type": "La solicitud debe enviarse como JSON.",
+  "error.send_interrupted": "Se perdió la conexión durante el envío. Es posible que algunos informes se hayan enviado: revise la verificación antes de enviar de nuevo.",
+  "error.file_locked": "El archivo {file} está abierto en otro programa (por ejemplo, Excel). Ciérrelo e inténtelo de nuevo.",
   "send.viewMissing": "Ver informes pendientes",
 
   "missing.pageTitle": "Informes pendientes",

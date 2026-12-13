@@ -149,12 +149,17 @@ export function createReviewView(panel, goTo) {
         if (event.type === 'progress') view.progress(event);
         if (event.type === 'end') view.finish(event, () => { opened.close(); goTo('missing'); });
       });
-      const { items } = await api.review(state.period);
-      update({ items });
+      await reloadReview();
     } catch (error) {
       notify(error.message, 'error');
       opened.close();
+      await reloadReview().catch(() => {});
     }
+  }
+
+  async function reloadReview() {
+    const { items } = await api.review(state.period);
+    update({ items });
   }
 
   function barContent() {

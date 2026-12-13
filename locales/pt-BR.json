@@ -314,6 +314,7 @@
   "error.invalid_period": "Mês ou ano inválido.",
   "error.spreadsheet_not_found": "Planilha não encontrada. Envie o arquivo novamente.",
   "error.spreadsheet_unreadable": "Não consegui ler o arquivo. Envie um Excel (.xlsx).",
+  "error.file_corrupted": "O arquivo {file} está danificado. Corrija ou apague o arquivo e tente de novo.",
   "error.spreadsheet_empty": "A planilha está vazia ou sem linha de títulos.",
   "error.review_not_found": "Ainda não existe conferência para esse mês.",
   "error.review_name_invalid": "O nome da conferência deve conter AAAA-MM (ex.: review-2026-09.xlsx).",
@@ -347,6 +348,10 @@
   "send.finished": "Concluído: {count} enviados.",
   "send.finishedExisted": "{count} já estavam no Hourglass.",
   "send.finishedFailed": "{count} falharam.",
+  "send.reviewNotSaved": "Os relatórios foram enviados, mas a planilha de conferência não pôde ser atualizada. Feche-a no Excel e recarregue a página.",
+  "error.unsupported_media_type": "A requisição precisa ser enviada como JSON.",
+  "error.send_interrupted": "A conexão caiu durante o envio. Alguns relatórios podem ter sido enviados: confira a revisão antes de enviar de novo.",
+  "error.file_locked": "O arquivo {file} está aberto em outro programa (por exemplo, o Excel). Feche-o e tente de novo.",
   "send.viewMissing": "Ver faltantes",
 
   "missing.pageTitle": "Relatórios em falta",

@@ -314,6 +314,7 @@
   "error.invalid_period": "Invalid month or year.",
   "error.spreadsheet_not_found": "Spreadsheet not found. Upload the file again.",
   "error.spreadsheet_unreadable": "Could not read the file. Upload an Excel file (.xlsx).",
+  "error.file_corrupted": "The file {file} is damaged. Fix it or delete it, then try again.",
   "error.spreadsheet_empty": "The spreadsheet is empty or has no title row.",
   "error.review_not_found": "There is no review for this month yet.",
   "error.review_name_invalid": "The review file name must contain YYYY-MM (e.g. review-2026-09.xlsx).",
@@ -347,6 +348,10 @@
   "send.finished": "Done: {count} sent.",
   "send.finishedExisted": "{count} were already in Hourglass.",
   "send.finishedFailed": "{count} failed.",
+  "send.reviewNotSaved": "The reports were sent, but the review spreadsheet could not be updated. Close it in Excel and reload the page.",
+  "error.unsupported_media_type": "The request must be sent as JSON.",
+  "error.send_interrupted": "The connection was lost during the submission. Some reports may have been sent: check the review before sending again.",
+  "error.file_locked": "The file {file} is open in another program (for example Excel). Close it and try again.",
   "send.viewMissing": "View missing reports",
 
   "missing.pageTitle": "Missing reports",
