@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js --open",
     "cli": "node cli.js",
-    "test": "node --test \"tests/*.test.js\""
+    "test": "node scripts/run-tests.js",
+    "lint": "eslint ."
   },
   "engines": {
     "node": ">=20"
@@ -20,5 +21,10 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/willdenjohn/hourglass-importer.git"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
   }
 }
